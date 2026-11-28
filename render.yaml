@@ -1,0 +1,35 @@
+# Blueprint de Render (Render → New → Blueprint): crea la base PostgreSQL y la API.
+# Arquitectura: Frontend (Vercel) → HTTPS → API .NET en Render → PostgreSQL en Render.
+# Las credenciales NO se suben a GitHub: se capturan en el panel de Render (sync: false).
+databases:
+  - name: techzone-db
+    databaseName: techzone
+    user: techzone
+    plan: free
+
+services:
+  - type: web
+    name: techzone-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /swagger/index.html
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: ASPNETCORE_URLS
+        value: http://0.0.0.0:10000
+      - key: BaseDeDatos
+        value: PostgreSql
+      - key: ConnectionStrings__PostgreSqlConnection
+        sync: false   # Host=<host interno>;Port=5432;Database=techzone;Username=techzone;Password=<password>;SSL Mode=Require;
+      - key: Jwt__Key
+        generateValue: true
+      - key: Jwt__Issuer
+        value: TechZone.Api
+      - key: Jwt__Audience
+        value: TechZone.Client
+      - key: Cors__AllowedOrigins__0
+        sync: false   # URL del frontend en Vercel, ej. https://techzone.vercel.app
+      - key: AdminUser__Password
+        sync: false   # contraseña del administrador inicial
