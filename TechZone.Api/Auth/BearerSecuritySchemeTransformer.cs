@@ -25,6 +25,9 @@ internal sealed class BearerSecuritySchemeTransformer(IAuthenticationSchemeProvi
                           "copia el token y pégalo en el botón Authorize (sin la palabra Bearer)."
         };
 
+        // Sin lista de servidores, Swagger usa la misma URL de la página (https en Render).
+        document.Servers = [];
+
         document.Components ??= new OpenApiComponents();
         document.Components.SecuritySchemes ??= new Dictionary<string, IOpenApiSecurityScheme>();
         document.Components.SecuritySchemes["Bearer"] = new OpenApiSecurityScheme
