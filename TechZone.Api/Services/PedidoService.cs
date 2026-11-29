@@ -3,7 +3,7 @@ using TechZone.Api.Models;
 using TechZone.Api.Repositories;
 
 namespace TechZone.Api.Services;
-
+// Servicio de pedidos: crea el pedido desde el carrito, descuenta stock y controla los cambios de estado.
 public class PedidoService : IPedidoService
 {
     private readonly IPedidoRepository _pedidos;
