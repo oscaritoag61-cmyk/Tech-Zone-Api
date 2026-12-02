@@ -21,4 +21,7 @@ public class AdminUserSettings
 
     public string Email { get; set; } = "admin@techzone.com";
     public string Password { get; set; } = string.Empty;
+
+    // Opcional: contraseña del cliente de prueba (AdminUser__ClientePassword). Vacía = no se crea.
+    public string ClientePassword { get; set; } = string.Empty;
 }

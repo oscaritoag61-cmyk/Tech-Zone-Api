@@ -50,11 +50,13 @@ Al arrancar, la API aplica las migraciones sola.
    ```bash
    cd TechZone.Api
    dotnet user-secrets set "Jwt:Key" "una-clave-larga-de-al-menos-32-caracteres"
-   dotnet user-secrets set "AdminUser:Password" "Admin123!"
+   dotnet user-secrets set "AdminUser:Password" "<contraseña del admin>"
+   dotnet user-secrets set "AdminUser:ClientePassword" "<contraseña del cliente de prueba>"   # opcional
    ```
 3. `dotnet run` y abrir `http://localhost:5106/swagger`.
 
-Usuarios: `admin@techzone.com` / `Admin123!` y `cliente@techzone.com` / `Cliente123!`.
+Usuarios: `admin@techzone.com` y, si se configuró su contraseña, `cliente@techzone.com`. Las contraseñas no se guardan en el repositorio.
+Se crean solo si la base no tiene usuarios; sin `AdminUser:Password` la API no arranca en una base vacía.
 Se crean 4 categorías iniciales; los productos los da de alta el administrador.
 
 En Swagger: hacer login en `POST /api/auth/login`, copiar el token y pegarlo en **Authorize**.
