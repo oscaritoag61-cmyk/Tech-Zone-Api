@@ -27,7 +27,7 @@ public class DetalleCarritoDto
     public string ImagenUrl { get; set; } = string.Empty;
     public decimal Precio { get; set; }
     public int Stock { get; set; }
-    // False si el producto se desactivó o ya no hay stock suficiente.
+    // False si el producto o su categoría se desactivó, o ya no hay stock suficiente.
     public bool Disponible { get; set; }
     public int Cantidad { get; set; }
     public decimal Subtotal { get; set; }
@@ -55,7 +55,8 @@ public class CarritoDto
             ImagenUrl = d.Producto.ImagenUrl,
             Precio = d.Producto.Precio,
             Stock = d.Producto.Stock,
-            Disponible = d.Producto.Activo && d.Producto.Stock >= d.Cantidad,
+            Disponible = d.Producto.Activo && d.Producto.Categoria is not { Activa: false }
+                && d.Producto.Stock >= d.Cantidad,
             Cantidad = d.Cantidad,
             Subtotal = d.Producto.Precio * d.Cantidad
         }).ToList();

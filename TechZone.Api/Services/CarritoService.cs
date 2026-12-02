@@ -61,7 +61,11 @@ public class CarritoService : ICarritoService
         if (detalle is null)
             return Resultado<CarritoDto>.NoEncontrado("El producto no está en tu carrito.");
 
-        if (dto.Cantidad > detalle.Producto!.Stock)
+        // Regla: no se permiten productos inactivos (sí se pueden quitar del carrito).
+        if (!detalle.Producto!.Activo || detalle.Producto.Categoria is { Activa: false })
+            return Resultado<CarritoDto>.Invalido("Este producto no está disponible.");
+
+        if (dto.Cantidad > detalle.Producto.Stock)
             return Resultado<CarritoDto>.Invalido($"Solo hay {detalle.Producto.Stock} unidades disponibles.");
 
         detalle.Cantidad = dto.Cantidad;

@@ -20,12 +20,12 @@ public class PedidoService : IPedidoService
         _productos = productos;
     }
 
-    // Flujo permitido: Pendiente → Pagado → Enviado → Entregado, o Cancelado (si no se ha entregado).
+    // Flujo permitido: Pendiente → Pagado → Enviado → Entregado, o Cancelado (solo antes del envío).
     public static readonly Dictionary<EstadoPedido, EstadoPedido[]> Transiciones = new()
     {
         [EstadoPedido.Pendiente] = new[] { EstadoPedido.Pagado, EstadoPedido.Cancelado },
         [EstadoPedido.Pagado] = new[] { EstadoPedido.Enviado, EstadoPedido.Cancelado },
-        [EstadoPedido.Enviado] = new[] { EstadoPedido.Entregado, EstadoPedido.Cancelado },
+        [EstadoPedido.Enviado] = new[] { EstadoPedido.Entregado },
         [EstadoPedido.Entregado] = Array.Empty<EstadoPedido>(),
         [EstadoPedido.Cancelado] = Array.Empty<EstadoPedido>()
     };
@@ -55,7 +55,7 @@ public class PedidoService : IPedidoService
         foreach (var item in carrito.Detalles)
         {
             var producto = item.Producto!;
-            if (!producto.Activo)
+            if (!producto.Activo || producto.Categoria is { Activa: false })
                 return Resultado<PedidoDto>.Invalido($"\"{producto.Nombre}\" ya no está disponible. Quítalo de tu carrito.");
             if (producto.Stock < item.Cantidad)
                 return Resultado<PedidoDto>.Invalido(
@@ -84,11 +84,11 @@ public class PedidoService : IPedidoService
     public async Task<IEnumerable<PedidoDto>> ObtenerDelUsuarioAsync(int usuarioId) =>
         (await _pedidos.GetByUsuarioAsync(usuarioId)).Select(PedidoDto.DesdeModelo);
 
-    public async Task<PedidoDto?> ObtenerPorIdAsync(int id, int usuarioId, bool esAdmin)
+    public async Task<PedidoDto?> ObtenerPorIdAsync(int id, int usuarioId)
     {
         var pedido = await _pedidos.GetByIdAsync(id);
         // Un cliente solo puede ver SUS pedidos.
-        if (pedido is null || (!esAdmin && pedido.UsuarioId != usuarioId)) return null;
+        if (pedido is null || pedido.UsuarioId != usuarioId) return null;
         return PedidoDto.DesdeModelo(pedido);
     }
 
