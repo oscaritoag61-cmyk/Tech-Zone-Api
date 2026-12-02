@@ -7,7 +7,7 @@ public interface IPedidoService
 {
     Task<Resultado<PedidoDto>> CrearAsync(int usuarioId, CrearPedidoDto dto);
     Task<IEnumerable<PedidoDto>> ObtenerDelUsuarioAsync(int usuarioId);
-    Task<PedidoDto?> ObtenerPorIdAsync(int id, int usuarioId, bool esAdmin);
+    Task<PedidoDto?> ObtenerPorIdAsync(int id, int usuarioId);
     Task<Resultado<PedidoDto>> CancelarAsync(int id, int usuarioId);
 
     // Administrador

@@ -17,7 +17,7 @@ public class SqlCarritoRepository : ICarritoRepository
     public async Task<Carrito> GetOrCreateByUsuarioAsync(int usuarioId)
     {
         var carrito = await _context.Carritos
-            .Include(c => c.Detalles).ThenInclude(d => d.Producto)
+            .Include(c => c.Detalles).ThenInclude(d => d.Producto).ThenInclude(p => p!.Categoria)
             .FirstOrDefaultAsync(c => c.UsuarioId == usuarioId);
 
         if (carrito is null)

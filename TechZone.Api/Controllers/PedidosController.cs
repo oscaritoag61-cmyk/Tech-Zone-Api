@@ -6,7 +6,7 @@ using TechZone.Api.Services;
 namespace TechZone.Api.Controllers;
 
 [ApiController]
-[Authorize]
+[Authorize(Roles = "Cliente")]
 [Route("api/pedidos")]
 public class PedidosController : ApiControllerBase
 {
@@ -40,7 +40,7 @@ public class PedidosController : ApiControllerBase
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<PedidoDto>> GetById(int id)
     {
-        var pedido = await _service.ObtenerPorIdAsync(id, UsuarioId, EsAdmin);
+        var pedido = await _service.ObtenerPorIdAsync(id, UsuarioId);
         if (pedido is null)
             return NotFound(new { mensaje = $"No existe un pedido con id {id}." });
         return Ok(pedido);

@@ -60,26 +60,32 @@ Se crean 4 categorías iniciales; los productos los da de alta el administrador.
 En Swagger: hacer login en `POST /api/auth/login`, copiar el token y pegarlo en **Authorize**.
 
 ## Endpoints
-🔒 = necesita token · 👑 = solo Administrador
+🔒 = necesita token · 🛒 = solo Cliente · 👑 = solo Administrador
 
 | Módulo | Endpoints |
 |---|---|
 | Auth | `POST /api/auth/registro` · `POST /api/auth/login` · `GET /api/auth/perfil` 🔒 · `PUT /api/auth/perfil` 🔒 |
 | Categorías | `GET /api/categorias` · `POST` 👑 · `PUT /{id}` 👑 · `DELETE /{id}` 👑 |
 | Productos | `GET /api/productos?categoriaId=&buscar=` · `GET /{id}` · `POST` 👑 · `PUT /{id}` 👑 · `DELETE /{id}` 👑 |
-| Direcciones | `GET` · `POST` · `PUT /{id}` · `DELETE /{id}` 🔒 |
-| Carrito | `GET /api/carrito` · `POST /items` · `PUT /items/{id}` · `DELETE /items/{id}` 🔒 |
-| Pedidos | `POST /api/pedidos` · `GET` · `GET /{id}` · `PUT /{id}/cancelar` 🔒 |
+| Direcciones | `GET` · `POST` · `PUT /{id}` · `DELETE /{id}` 🛒 |
+| Carrito | `GET /api/carrito` · `POST /items` · `PUT /items/{id}` · `DELETE /items/{id}` 🛒 |
+| Pedidos | `POST /api/pedidos` · `GET` · `GET /{id}` · `PUT /{id}/cancelar` 🛒 |
 | Admin | `GET /api/admin/pedidos?estado=` · `PUT /api/admin/pedidos/{id}/estado` · `GET /api/admin/resumen` 👑 |
 
 ## Reglas de negocio
 - El pedido guarda el precio del producto al momento de comprar.
 - Envío de $99 si el subtotal es menor a $999; gratis desde $999.
-- No se puede agregar más que el stock; un producto inactivo o sin stock no se puede comprar.
+- No se puede agregar más que el stock; un producto inactivo, de una categoría inactiva o sin stock no se puede comprar.
 - Al confirmar el pedido se descuenta el stock y se vacía el carrito.
 - Estados: Pendiente → Pagado → Enviado → Entregado, o Cancelado. Al cancelar se devuelve el stock.
-- El cliente solo puede cancelar si el pedido está Pendiente.
+- El cliente solo puede cancelar si el pedido está Pendiente; el administrador, si está Pendiente o Pagado (antes del envío).
 - Productos y categorías no se borran, se desactivan.
+
+## Postman
+En `postman/` están la colección (`TechZone.postman_collection.json`) y el entorno (`TechZone.postman_environment.json`).
+1. Importar los dos archivos en Postman y elegir el entorno **TechZone**.
+2. Revisar `baseUrl` y escribir `adminPassword` (no se guarda en el repositorio).
+3. Ejecutar la colección completa, en orden. Crea datos de prueba y al final desactiva los productos y la categoría que creó.
 
 ## Publicar en Render
 1. Subir el repositorio a GitHub.

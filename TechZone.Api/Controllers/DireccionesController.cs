@@ -6,7 +6,7 @@ using TechZone.Api.Services;
 namespace TechZone.Api.Controllers;
 
 [ApiController]
-[Authorize]
+[Authorize(Roles = "Cliente")]
 [Route("api/direcciones")]
 public class DireccionesController : ApiControllerBase
 {

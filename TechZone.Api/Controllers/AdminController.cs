@@ -34,7 +34,7 @@ public class AdminController : ApiControllerBase
         return Ok(await _service.ObtenerTodosAsync(filtro));
     }
 
-    // Cambia el estado: Pendiente → Pagado → Enviado → Entregado, o Cancelado.
+    // Cambia el estado: Pendiente → Pagado → Enviado → Entregado, o Cancelado (solo antes del envío).
     [HttpPut("pedidos/{id:int}/estado")]
     [ProducesResponseType(typeof(PedidoDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
